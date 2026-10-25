@@ -36,8 +36,12 @@ button:disabled { cursor: default; }
 .nav-links a { display: block; color: #515154; padding-block: 20px; font-size: 12px; white-space: nowrap; }
 .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--blue-text); }
 .nav-toggle { display: none; min-height: 44px; padding: 8px 14px; background: transparent; border: 0; border-radius: 22px; color: var(--text); font-size: 13px; }
-.hero { background: var(--bg); overflow: hidden; }
-.hero-inner { display: grid; grid-template-columns: 1.12fr 1fr; gap: 68px; align-items: center; min-height: 690px; padding-block: 105px; }
+.hero { position: relative; isolation: isolate; background: var(--bg); overflow: hidden; }
+.hero-wall { position: absolute; inset: -30px; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero-wall-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: 16px; width: 100%; height: 100%; transform: scale(1.06); }
+.hero-wall-grid img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: blur(6px) saturate(.75); }
+.hero-wall::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 36% 48%,rgba(245,245,247,.86),rgba(245,245,247,.52) 72%),rgba(245,245,247,.38); }
+.hero-inner { position: relative; display: grid; grid-template-columns: 1.12fr 1fr; gap: 68px; align-items: center; min-height: 690px; padding-block: 105px; }
 .hero-eyebrow { font-size: 19px; font-weight: 600; letter-spacing: .03em; margin: 0 0 16px; }
 h1 { font-size: clamp(68px,7.5vw,100px); line-height: 1.1; font-weight: 650; letter-spacing: .035em; margin: 0; }
 .hero-description { max-width: 26em; color: #515154; font-size: clamp(21px,2vw,26px); line-height: 1.65; margin: 28px 0 30px; letter-spacing: -.02em; }
@@ -212,6 +216,8 @@ h3 { font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -.015
   .hero-copy, .portrait { animation: entrance 1.1s var(--ease) both; }
   .portrait { animation-delay: .12s; }
   @keyframes entrance { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .hero-wall-grid { animation: wall-drift 20s ease-in-out infinite alternate; }
+  @keyframes wall-drift { to { transform: scale(1.12) translate3d(-1.5%,1%,0); } }
 }
 @media (max-width: 1000px) {
   .hero-inner { min-height: 610px; gap: 48px; }
@@ -232,6 +238,8 @@ h3 { font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -.015
   .nav-inner { height: 56px; }
   .brand { font-size: 18px; }
   .hero-inner { grid-template-columns: 1fr; min-height: 0; padding-block: 50px 55px; gap: 32px; text-align: center; }
+  .hero-wall-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); }
+  .hero-wall::after { background: rgba(245,245,247,.81); }
   .portrait { width: 216px; justify-self: center; grid-row: 1; }
   .hero-eyebrow { font-size: 14px; margin-bottom: 12px; }
   h1 { font-size: 62px; }
@@ -393,7 +401,7 @@ h3 { font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -.015
   .film-sequence.is-enhanced .film-copy h3 { font-size: 30px; }
   .film-sequence.is-enhanced .film-copy p:not(.eyebrow) { font-size: 13px; margin: 12px 0; }
 }
-@media (prefers-reduced-transparency: reduce) { .site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .site-header { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; } .hero-wall { display: none; } }
 @media (max-width: 360px) { .film-copy h3 { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -402,6 +410,7 @@ h3 { font-size: 25px; line-height: 1.45; font-weight: 600; letter-spacing: -.015
   .work-bg, .work-video { transform: none; }
 }
 @media print {
+  .hero-wall { display: none; }
   .scene-heading { position: static; margin-bottom: 24px; }
   .scene-heading .section-title { color: #1d1d1f; font-size: 24px; }
   .film-sequence.is-enhanced { height: auto; }
@@ -463,6 +472,7 @@ SOFTWARE. -->
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="name">
+      <div class="hero-wall" aria-hidden="true"><div class="hero-wall-grid"></div></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="hero-eyebrow">影视创作 / 内容传播</p>
@@ -578,7 +588,7 @@ SOFTWARE. -->
         <article class="honor-highlight"><p>《鸢语声声》 · 2026.03</p><h3>北京国际电影节·第33届大学生电影节<br>“第26届国际大学生原创影片”入选</h3></article>
       </div>
       <details class="honor-group" id="honors-shangu" ><summary>《山谷回声》 · 作品所获荣誉<span class="detail-hint">展开 / 收起</span></summary><ol class="honor-list"><li><time>2025.03</time><span>中国大学生电视节剧情类最佳作品</span></li><li><time>2025.05</time><span>大别山大学生微电影节红色文旅主题单元最佳影片</span></li><li><time>2025.05</time><span>文汇视讯青年营微电影作品征集十佳作品</span></li><li><time>2025.05</time><span>朝霞奖大学生影像盛典剧情片创作单元入围</span></li><li><time>2025.06</time><span>两岸青年微短剧大赛短视频一等奖</span></li><li><time>2025</time><span>人人网络微电影短视频大赛金奖</span></li><li><time>2025.12</time><span>宁夏首届微短剧及剧本征集活动一等奖</span></li><li><time>2025.12</time><span>“羊城印象”优秀影视作品征集活动二等奖</span></li><li><time>2026.01</time><span>山东省研究生创新成果奖</span></li><li><time>2026.01</time><span>中国-东盟（南宁）微短剧大赛 AI 创作类优秀扶持作品</span></li></ol></details>
-      <details class="honor-group" id="honors-rocket" ><summary>《造个火箭上九天》 · 作品所获荣誉<span class="detail-hint">展开 / 收起</span></summary><ol class="honor-list"><li><time>2025.10</time><span>第8届极光之夜·大学生微电影嘉年华最佳男演员</span></li><li><time>2025.11</time><span>第二届网络文艺短视频展播活动微电影类优秀作品</span></li><li><time>2025.11</time><span>第二届网络文艺短视频展播活动优秀编剧</span></li><li><time>2025.11</time><span>第七届人人网络微电影短视频大赛微电影短视频金奖</span></li><li><time>2025.12</time><span>宁夏首届微短剧及剧本征集活动一等奖</span></li><li><time>2026.02</time><span>桨声灯影·青年影像展映季最佳影片奖</span></li><li><time>2026.04</time><span>第七届中国大学生创意节二等奖</span></li><li><time>2026.07</time><span>第三届京彩台湾“爱北京 爱台湾”系列征集活动最佳摄影奖</span></li><li><time>2026.07</time><span>第六届“身边的故事”微电影（短视频）线上征集十佳作品</span></li></ol></details>
+      <details class="honor-group" id="honors-rocket" ><summary>《造个火箭上九天》 · 作品所获荣誉<span class="detail-hint">展开 / 收起</span></summary><ol class="honor-list"><li><time>2025.10</time><span>第8届极光之夜·大学生微电影嘉年华最佳男演员</span></li><li><time>2025.11</time><span>第二届网络文艺短视频展播活动微电影类优秀作品</span></li><li><time>2025.11</time><span>第七届人人网络微电影短视频大赛微电影短视频金奖</span></li><li><time>2025.12</time><span>宁夏首届微短剧及剧本征集活动一等奖</span></li><li><time>2026.02</time><span>桨声灯影·青年影像展映季最佳影片奖</span></li><li><time>2026.04</time><span>第七届中国大学生创意节二等奖</span></li><li><time>2026.07</time><span>第三届京彩台湾“爱北京 爱台湾”系列征集活动最佳摄影奖</span></li><li><time>2026.07</time><span>第六届“身边的故事”微电影（短视频）线上征集十佳作品</span></li></ol></details>
       <details class="honor-group" id="honors-other" ><summary>其他作品所获荣誉<span class="detail-hint">展开 / 收起</span></summary><ol class="honor-list"><li><time>2024.11</time><span>“沿着水网看山东”主题摄影暨短视频征集大赛短视频类优秀奖</span></li><li><time>2025.12</time><span>公益片《寻找答案的人》“羊城印象”优秀奖</span></li><li><time>2025.12</time><span>微短剧《望天水》“羊城印象”一等奖</span></li><li><time>2026.03</time><span>《鸢语声声》入选北京国际电影节·第33届大学生电影节“第26届国际大学生原创影片”</span></li><li><time>2026.07</time><span>朗诵《半截皮带》“诵读中国”校级选拔赛二等奖</span></li><li><time>时间未注明</time><span>《那夜 那海》获国家电投“好故事大赛”二等奖</span></li></ol></details>
     </section>
     <section class="resume-section wrap" id="research" aria-labelledby="research-title">
@@ -616,6 +626,16 @@ SOFTWARE. -->
   <script>
     (() => {
       'use strict';
+      const heroWall = document.querySelector('.hero-wall-grid');
+      for (const selector of ['#project-shangu .film-poster', '#project-rocket .film-strip img:nth-child(4)', '#project-yuan .film-poster', '#project-shangu .film-strip img:nth-child(2)', '#project-rocket .film-poster', '#project-yuan .film-strip img:nth-child(1)']) {
+        const source = document.querySelector(selector);
+        if (!source) continue;
+        const tile = document.createElement('img');
+        tile.src = source.getAttribute('src');
+        tile.alt = '';
+        tile.decoding = 'async';
+        heroWall.append(tile);
+      }
       const links = [...document.querySelectorAll('.nav-links a')];
       const nav = document.getElementById('main-nav');
       const navToggle = document.querySelector('.nav-toggle');
