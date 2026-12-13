@@ -468,10 +468,15 @@ h1 {font:600 clamp(88px,min(9.6vw,15svh),150px)/1.14 var(--serif); margin:0 0 0 
 .film-copy .text-link:hover {text-decoration-color:currentColor}
 .film-sequence.is-enhanced .work-stage > .film-strip {max-width:min(100%,124svh);margin:22px auto 0}
 .film-sequence.is-enhanced .film-layout {width:100%}
-.production-case {display:grid;grid-template-columns: .8fr 1.3fr;gap:0 6%;width:min(var(--width),88%);scroll-margin-top:40px}
-.production-case .description {grid-row:span 2}
-.production-case .description p {color:var(--muted); line-height:1.95}
-.production-case figure {margin:0 0 14px}
+.production-case {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%;width:min(var(--width),88%);scroll-margin-top:40px}
+.production-case h3 {font-size:clamp(26px,3.6vw,38px)}
+.production-case dl {margin:24px 0 0}
+.production-case dl div {display:grid;grid-template-columns:4em 1fr;gap:18px;border-top:1px solid var(--line);padding:14px 0}
+.production-case dt {font-weight:600;color:var(--blue-text)}
+.production-case dd {margin:0;color:var(--muted)}
+.production-case figure {margin:0}
+.production-photos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.production-photos .photo {aspect-ratio:3/2}
 .production-case img {border-radius:8px}
 .production-case a:hover img {border-color:var(--blue)}
 .documentary-grid {width:min(var(--width),88%);gap:4vw}
@@ -659,8 +664,8 @@ SOFTWARE. -->
   <div class="work-stage">
     <div class="work-atmosphere" aria-hidden="true"><img class="work-bg" alt=""><video class="work-video" data-src="media/rocket-trailer.mp4" muted loop playsinline preload="none" tabindex="-1" disablepictureinpicture></video></div>
     <div class="film-layout"><img class="film-poster poster-original" src="media/rocket.jpg" alt="《造个火箭上九天》横版海报" loading="lazy" decoding="async">
-        <div class="film-copy"><p class="eyebrow">微电影 · 制片主任</p><h3 id="project-title-rocket">《造个火箭上九天》</h3><p>以 2003 年神舟五号升空为背景。西北村校面临撤并，特岗教师带学生用废旧材料造火箭，帮助女孩守住航天梦想，以儿童视角回应乡村教育与成长。</p><p class="duty-line">围绕拍摄计划统筹剧组人员与场地资源，协调各部门衔接，推进每日拍摄。</p>
-        <div class="project-actions"><a class="button" href="https://www.bilibili.com/video/BV1GqoYBxEqV/" target="_blank" rel="noopener noreferrer">观看作品 <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#honors-rocket">查看作品所获荣誉</a><a class="text-link" href="#rocket-production">制片工作复盘</a></div></div></div>
+        <div class="film-copy"><p class="eyebrow">微电影 · 制片主任</p><h3 id="project-title-rocket">《造个火箭上九天》</h3><p>以 2003 年神舟五号升空为背景。西北村校面临撤并，特岗教师带学生用废旧材料造火箭，帮助女孩守住航天梦想，以儿童视角回应乡村教育与成长。</p><p class="duty-line">从教室内景到校园夜戏，我按场次安排人员和场地，逐一确认各部门的转场准备。</p>
+        <div class="project-actions"><a class="button" href="https://www.bilibili.com/video/BV1GqoYBxEqV/" target="_blank" rel="noopener noreferrer">观看作品 <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#honors-rocket">查看作品所获荣誉</a><a class="text-link" href="#rocket-production">制片统筹与现场协作</a></div></div></div>
     <div class="background-control"><button class="background-play" type="button" hidden aria-label="播放造个火箭上九天静音片花背景" title="播放背景"><svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#media-play" /></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#media-pause" /></svg></button><span class="background-status" role="status" aria-live="polite"></span></div>
   </div>
   <div class="film-strip"><img class="" src="media/rocket-1.jpg" alt="《造个火箭上九天》拍摄现场剧照 1" loading="lazy" decoding="async"><img class="" src="media/rocket-2.jpg" alt="《造个火箭上九天》拍摄现场剧照 2" loading="lazy" decoding="async"><img class="" src="media/rocket-3.jpg" alt="《造个火箭上九天》拍摄现场剧照 3" loading="lazy" decoding="async"><img class="" src="media/rocket-4.jpg" alt="《造个火箭上九天》拍摄现场剧照 4" loading="lazy" decoding="async"></div>
@@ -677,10 +682,19 @@ SOFTWARE. -->
   </div>
   <section class="production-case" id="rocket-production" aria-labelledby="rocket-production-title">
     <div class="description"><p class="eyebrow">《造个火箭上九天》 · 制片主任</p>
-    <h3 id="rocket-production-title">制片工作复盘</h3>
-    <p>围绕日拍摄计划统筹人员与场地，对接各部门的现场需求。使用飞书多维表格按日期和费用类别汇总支出，并在仪表盘对照预算、查看支出高峰。</p></div>
-    <figure><a href="media/rocket-board-summary.jpg" target="_blank" rel="noopener"><img src="media/rocket-board-summary.jpg" width="1941" height="423" alt="飞书制片复盘和预算对比，预算47,000元，已记录支出54,059.45元，超预算7,059.45元" loading="lazy"></a><figcaption>飞书制片看板 · 职责与预算对比</figcaption></figure>
-    <figure><a href="media/rocket-board-trend.jpg" target="_blank" rel="noopener"><img src="media/rocket-board-trend.jpg" width="2025" height="403" alt="飞书仪表盘日支出趋势折线图" loading="lazy"></a><figcaption>飞书制片看板 · 日支出趋势</figcaption></figure>
+    <h3 id="rocket-production-title">制片统筹与现场协作</h3>
+    <dl>
+      <div><dt>场次统筹</dt><dd>我逐场核对人员、地点和场地使用时段，再与各部门确认当天的拍摄安排。</dd></div>
+      <div><dt>转场协调</dt><dd>上一场还在拍摄时，我就与各部门确认下一场的准备情况，协调人员到场和场地交接的时间。</dd></div>
+      <div><dt>费用核对</dt><dd>我用飞书多维表格逐笔记录日期、类别和金额。复盘时，先看每日支出曲线，再按类别核对明细。</dd></div>
+    </dl></div>
+    <div>
+      <div class="production-photos">
+        <button class="photo" type="button"><img src="media/rocket-3.jpg" alt="《造个火箭上九天》教室内景拍摄现场" loading="lazy"></button>
+        <button class="photo" type="button"><img src="media/rocket-1.jpg" alt="《造个火箭上九天》剧组杀青合影" loading="lazy"></button>
+      </div>
+      <figure><a href="media/rocket-board-trend.jpg" target="_blank" rel="noopener"><img src="media/rocket-board-trend.jpg" width="2025" height="403" alt="飞书仪表盘日支出趋势折线图" loading="lazy"></a><figcaption>飞书多维表格 · 每日支出记录</figcaption></figure>
+    </div>
   </section>
   <div class="documentary-grid">
         <article class="documentary"><img class="" src="media/sea.jpg" alt="《那夜 那海》获奖现场" loading="lazy" decoding="async"><div><p class="eyebrow">视频策划</p><h3>《那夜 那海》</h3><p>从海上风电青年运检员的视角，讲述国家电投山东半岛南海上风电的创业故事。</p><p class="project-result">国家电投“好故事大赛”二等奖</p></div></article>
@@ -715,7 +729,7 @@ SOFTWARE. -->
       <div class="about-grid">
         <button class="photo" type="button"><img src="media/kite-set.webp" loading="lazy" alt="袁泉在《鸢语声声》拍摄现场"></button>
         <div class="about-copy">
-          <p>我是袁泉，山东艺术学院戏剧与影视专业硕士研究生，本科就读于播音与主持艺术专业。在《山谷回声》片场，我协调演员和摄影组，跟进每场戏的拍摄进度。到了《造个火箭上九天》，我负责协调剧组的日程和场地，用飞书记录每日开支。</p>
+          <p>我是袁泉，山东艺术学院戏剧与影视专业硕士研究生，本科就读于播音与主持艺术专业。在《山谷回声》片场，我协调演员和摄影组，跟进每场戏的拍摄进度。担任《造个火箭上九天》制片主任时，我负责剧组排期，协调各部门的人员安排与场地交接。</p>
           <dl class="personal-facts"><div><dt>籍贯</dt><dd>山东省淄博市</dd></div></dl><ul class="skills" aria-label="我的实践方向">
             <li>影视现场统筹</li>
             <li>内容拍摄与剪辑</li>
